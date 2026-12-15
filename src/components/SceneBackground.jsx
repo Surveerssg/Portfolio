@@ -1,4 +1,4 @@
-import { useRef, useMemo, useEffect, useState } from 'react';
+import { useRef, useMemo, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
@@ -26,10 +26,10 @@ function AmbientParticles() {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
     const palette = [
-      new THREE.Color('#7c90a0'),
-      new THREE.Color('#4e5166'),
-      new THREE.Color('#b5aa9d'),
-      new THREE.Color('#ffffff'),
+      new THREE.Color('#38bdf8'),
+      new THREE.Color('#818cf8'),
+      new THREE.Color('#a78bfa'),
+      new THREE.Color('#e2e8f0'),
     ];
     for (let i = 0; i < count; i++) {
       pos[i * 3]     = (Math.random() - 0.5) * 120;
@@ -85,12 +85,12 @@ function FloatingPolyhedra() {
   const meshRefs = useRef([]);
 
   const configs = useMemo(() => [
-    { pos: [-28, 12, -20], scale: 3.5,  speed: 0.18, color: '#7c90a0', phase: 0 },
-    { pos: [ 32, -8, -25], scale: 2.8,  speed: 0.13, color: '#4e5166', phase: 1.2 },
-    { pos: [-15,-20, -18], scale: 2.0,  speed: 0.22, color: '#b5aa9d', phase: 2.4 },
-    { pos: [ 20, 22, -30], scale: 4.2,  speed: 0.10, color: '#7c90a0', phase: 0.7 },
-    { pos: [  5,-30, -15], scale: 1.6,  speed: 0.28, color: '#4e5166', phase: 3.1 },
-    { pos: [-38,  5, -35], scale: 5.0,  speed: 0.08, color: '#7c90a0', phase: 1.8 },
+    { pos: [-28, 12, -20], scale: 3.5,  speed: 0.18, color: '#38bdf8', phase: 0 },
+    { pos: [ 32, -8, -25], scale: 2.8,  speed: 0.13, color: '#818cf8', phase: 1.2 },
+    { pos: [-15,-20, -18], scale: 2.0,  speed: 0.22, color: '#22d3ee', phase: 2.4 },
+    { pos: [ 20, 22, -30], scale: 4.2,  speed: 0.10, color: '#38bdf8', phase: 0.7 },
+    { pos: [  5,-30, -15], scale: 1.6,  speed: 0.28, color: '#a78bfa', phase: 3.1 },
+    { pos: [-38,  5, -35], scale: 5.0,  speed: 0.08, color: '#38bdf8', phase: 1.8 },
   ], []);
 
   const targetY = useRef(0);
@@ -174,9 +174,9 @@ function HelixRibbon() {
       </bufferGeometry>
       <pointsMaterial
         size={0.35}
-        color="#7c90a0"
+        color="#38bdf8"
         transparent
-        opacity={0.5}
+        opacity={0.55}
         sizeAttenuation
         depthWrite={false}
       />
@@ -224,7 +224,7 @@ function RecedingGrid() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <lineBasicMaterial color="#7c90a0" transparent opacity={0.08} />
+      <lineBasicMaterial color="#38bdf8" transparent opacity={0.11} />
     </lineSegments>
   );
 }
@@ -267,7 +267,7 @@ function ConstellationLines() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <lineBasicMaterial color="#4e5166" transparent opacity={0.25} />
+      <lineBasicMaterial color="#818cf8" transparent opacity={0.22} />
     </lineSegments>
   );
 }
@@ -296,7 +296,7 @@ function TorusKnot() {
   return (
     <mesh ref={ref}>
       <torusKnotGeometry args={[4, 1.2, 180, 20, 2, 3]} />
-      <meshBasicMaterial color="#7c90a0" wireframe transparent opacity={0.07} />
+      <meshBasicMaterial color="#38bdf8" wireframe transparent opacity={0.09} />
     </mesh>
   );
 }
@@ -320,7 +320,7 @@ function CameraRig() {
     current.current.x = lerp(current.current.x, mouse.current.x, 0.025);
     current.current.y = lerp(current.current.y, mouse.current.y, 0.025);
     camera.position.x = current.current.x * 3;
-    camera.position.y = current.current.y * -1.5 + (camera.position.y - current.current.y * -1.5) * 0;
+    camera.position.y = current.current.y * -1.5;
     camera.lookAt(0, camera.position.y, 0);
   });
 
@@ -344,7 +344,7 @@ export default function SceneBackground() {
         style={{ background: 'transparent' }}
         dpr={[1, 1.5]}
       >
-        <fog attach="fog" args={['#080a12', 60, 200]} />
+        <fog attach="fog" args={['#04060e', 60, 200]} />
         <CameraRig />
         <AmbientParticles />
         <FloatingPolyhedra />

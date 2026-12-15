@@ -1,23 +1,31 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Button } from "../components/ui/Button";
-import { Github, Linkedin, Mail } from "lucide-react";
-import ProfileCard from "../components/ProfileCard/ProfileCard";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  ArrowRight,
+  Sparkles,
+  Award,
+  Code2,
+  GraduationCap,
+  MapPin,
+  Calendar,
+  ExternalLink,
+  Copy,
+  Check,
+  X,
+} from "lucide-react";
 import ModernProfileCard from "../components/ModernProfileCard";
 import LightweightGallery from "../components/LightweightGallery";
 import DomeGallery from "../components/DomeGallery";
-import Prism from "../components/Prism";
 import Silk from "../components/Silk";
 import CircularText from "../components/CircularText";
-import PillNav from "../components/PillNav";
-import GooeyNav from "../components/GooeyNav";
-import Threads from "../components/Threads";
-import Judy from "../components/judy";
 import WaveField from "../components/WaveField";
 import SceneBackground from "../components/SceneBackground";
-import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 
 const images = [
-  // 🌐 Core Web
+  // Core Web
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", alt: "HTML5" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-plain-wordmark.svg", alt: "HTML5 Wordmark" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", alt: "CSS3" },
@@ -27,7 +35,7 @@ const images = [
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", alt: "TypeScript" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-plain.svg", alt: "TypeScript Plain" },
 
-  // ⚛️ React + Node Ecosystem
+  // React + Node Ecosystem
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", alt: "React" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original-wordmark.svg", alt: "React Wordmark" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", alt: "Node.js" },
@@ -35,7 +43,7 @@ const images = [
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg", alt: "Express" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original-wordmark.svg", alt: "Express Wordmark" },
 
-  // 🔥 Firebase & Databases
+  // Firebase & Databases
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg", alt: "Firebase" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain-wordmark.svg", alt: "Firebase Wordmark" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", alt: "MongoDB" },
@@ -43,28 +51,28 @@ const images = [
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", alt: "MySQL" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original-wordmark.svg", alt: "MySQL Wordmark" },
 
-  // 🎨 Styling
+  // Styling
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg", alt: "Tailwind CSS" },
   { src: "https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg", alt: "Tailwind CSS Icon" },
 
-  // ⚙️ Languages
+  // Languages
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg", alt: "C++" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-plain.svg", alt: "C++ Plain" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", alt: "Python" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original-wordmark.svg", alt: "Python Wordmark" },
 
-  // 🔧 Tools & DevOps
+  // Tools & DevOps
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", alt: "Git" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-plain-wordmark.svg", alt: "Git Wordmark" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", alt: "GitHub" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original-wordmark.svg", alt: "GitHub Wordmark" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", alt: "Docker" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-plain-wordmark.svg", alt: "Docker Wordmark" },
-  
-  // 🧪 API Testing
+
+  // API Testing
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg", alt: "Postman" },
 
-  // 🤖 AI/ML & Frameworks
+  // AI/ML & Frameworks
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg", alt: "FastAPI" },
   { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/streamlit/streamlit-original.svg", alt: "Streamlit" },
 ];
@@ -275,6 +283,43 @@ const projects = [
     ],
   },
   {
+    name: "Dr. Guglani's Dental Centre",
+    image: "/dental.webp",
+    github: "https://github.com/Surveerssg/Dental-Website",
+    demo: "https://www.dentistguglani.com",
+    demoLabel: "Live Website",
+    type: "Full-Stack Project",
+    tech: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS", "JWT", "Framer Motion"],
+    description: `Production full-stack dental clinic platform built for Dr. Guglani's Multispecialty Dental Centre, showcasing dental treatments and enabling patients to book appointments online with WhatsApp notifications and a JWT-protected admin dashboard.`,
+    details: [
+      {
+        heading: "What it does",
+        points: [
+          "Patients explore specialized dental services (implants, root canal, orthodontics, cosmetic dentistry, crowns & bridges) with detailed treatment modals.",
+          "Multi-step online appointment booking form with service selection and instant WhatsApp integration for direct doctor notifications.",
+          "Clinic showcase featuring a lightbox gallery, patient testimonials, FAQs, Google Maps integration, and SEO metadata with sitemap and robots.txt.",
+          "Dedicated legal and informational pages including About, Contact, Privacy Policy, and Terms of Service.",
+        ],
+      },
+      {
+        heading: "Admin & booking workflow",
+        points: [
+          "Protected admin panel secured with JWT authentication and bcryptjs password hashing.",
+          "Real-time appointment statistics and centralized appointment management interface.",
+          "Contact status tracking for each incoming patient appointment request stored in MongoDB Atlas.",
+        ],
+      },
+      {
+        heading: "Technical design",
+        points: [
+          "Frontend built with React 19, Tailwind CSS, React Router v7, Axios, Framer Motion, and Swiper.",
+          "RESTful Express.js backend with Mongoose schemas, async error handling, and CORS configuration.",
+          "Production deployment split across Vercel (frontend) and Render (backend) with a custom clinic domain.",
+        ],
+      },
+    ],
+  },
+  {
     name: "Grocery Price Compare",
     image: "https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=800&h=600&fit=crop&auto=format",
     github: "https://github.com/Surveerssg/Grocery-Price-Compare-CarDekho-AI-Task-",
@@ -372,75 +417,111 @@ const projects = [
 
 const sections = ["home", "about", "experience", "projects", "skills", "contact"];
 
-// Shuffle images once and memoize
+const experiences = [
+  {
+    role: "Software Engineer Intern",
+    company: "NatWest Group",
+    period: "May 2026 – Jul 2026 · 3 mos",
+    location: "Gurugram, India · On-site",
+    accent: "cyan",
+    highlights: [
+      "Built a context management framework for Amazon Kiro IDE, packaged as a Kiro Power, using a keyword + RAG hybrid approach (40:60) for selective steering file loading — reducing AI drift and irrelevant context in long coding sessions.",
+      "Implemented a hook-based subagent delegation system with context routing, ensuring isolated subagents receive only task-relevant context and inject only summaries back into the main context — cutting token bloat across multi-domain tasks.",
+      "Developed a RAG-based persistent memory layer using MiniLM and LanceDB, enabling relevant context injection across sessions and replicating the /clear functionality natively absent in Kiro.",
+      "Built a JS/TS static code analysis CLI tool with 25 automated checks across security, testing, documentation, and architecture using spec-driven development in an Agile environment.",
+    ],
+    tags: ["Python", "TypeScript", "RAG", "LanceDB", "MiniLM", "LLMs", "AI Agents", "Prompt Engineering", "Jira", "Confluence"],
+  },
+  {
+    role: "IT Intern",
+    company: "Honda Motorcycle & Scooter India Pvt. Ltd.",
+    period: "Jun 2025 – Jul 2025 · 2 mos",
+    location: "Manesar, India · On-site",
+    accent: "indigo",
+    highlights: [
+      "Documented the end-to-end setup of an IoT-based KPI monitoring system, covering server provisioning, PLC network integration, ICONICS dashboard deployment, and validation testing.",
+      "Co-developed an internal Inventory Management Dashboard for real-time device tracking, firmware update alerts, and PO-based aging insights with dynamic filters and department-level analytics.",
+    ],
+    tags: ["Streamlit", "Python", "Pandas", "NumPy", "IoT", "ICONICS"],
+  },
+];
+
+// Deterministic shuffle outside render so React renders stay pure
 const shuffledImages = [...images].sort(() => Math.random() - 0.5);
+
+function SectionHeading({ title, subtitle }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.55 }}
+      className="text-center mb-10 px-4"
+    >
+      <h2 className="text-3xl sm:text-4xl md:text-[2.65rem] font-bold tracking-tight cyber-text-gradient">
+        {title}
+      </h2>
+      <div className="mx-auto mt-3 h-[2px] w-14 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400 shadow-[0_0_12px_rgba(56,189,248,0.45)]" />
+      {subtitle && (
+        <p className="mt-3 text-slate-400 text-sm md:text-base max-w-xl mx-auto">
+          {subtitle}
+        </p>
+      )}
+    </motion.div>
+  );
+}
 
 export default function HomePage() {
   const { scrollY } = useScroll();
-  const judyScale = useTransform(scrollY, [0, 800], [1, 1.5]);
-  const judyOpacity = useTransform(scrollY, [0, 800], [1, 0]);
+  const waveScale = useTransform(scrollY, [0, 800], [1, 1.45]);
+  const waveOpacity = useTransform(scrollY, [0, 800], [1, 0]);
 
   const [selected, setSelected] = useState(null);
   const [activeSection, setActiveSection] = useState(sections[0]);
   const [projectsInView, setProjectsInView] = useState(false);
   const [skillsInView, setSkillsInView] = useState(false);
   const [imagesLoaded, setImagesLoaded] = useState(false);
-  const [galleryKey, setGalleryKey] = useState(0); // Force re-render
-  
+  const [galleryKey, setGalleryKey] = useState(0);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
   const projectsRef = useRef(null);
   const skillsRef = useRef(null);
 
-
-  // Preload project images with better error handling
+  // Preload project images
   useEffect(() => {
     let cancelled = false;
-  
-    const loadAndDecode = (url, name) =>
+
+    const loadAndDecode = (url) =>
       new Promise((resolve) => {
         const img = new Image();
         img.crossOrigin = "anonymous";
         img.src = url;
         img.onload = async () => {
           try {
-            // wait for browser decode
             await img.decode();
-            console.log(`✅ Decoded ${name}`);
           } catch {
-            console.warn(`⚠️ Decode skipped for ${name}`);
+            // Decode fallback
           }
           resolve();
         };
-        img.onerror = () => {
-          console.error(`❌ Failed to load ${name}`);
-          resolve();
-        };
+        img.onerror = () => resolve();
       });
-  
+
     async function preload() {
-      console.log("🚀 Starting guaranteed image preload...");
-      const start = performance.now();
-  
-      await Promise.all(projects.map((p) => loadAndDecode(p.image, p.name)));
-  
-      // Force a full browser paint + GPU sync before render
-      await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 100)));
-  
+      await Promise.all(projects.map((p) => loadAndDecode(p.image)));
+      await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 80)));
+
       if (!cancelled) {
-        console.log(`✨ All project images ready in ${(performance.now() - start).toFixed(0)}ms`);
         setImagesLoaded(true);
         setGalleryKey((k) => k + 1);
       }
     }
-  
+
     preload();
-  
     return () => {
       cancelled = true;
     };
   }, []);
-  
-  
-  
 
   const scrollToSection = useCallback((id) => {
     const el = document.getElementById(id);
@@ -457,7 +538,7 @@ export default function HomePage() {
           }
         }
       },
-      { threshold: 0.3, rootMargin: "-100px 0px" }
+      { threshold: 0.25, rootMargin: "-100px 0px" }
     );
 
     sections.forEach((id) => {
@@ -468,22 +549,20 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
-  // Lazy load heavy components
+  // Lazy load heavy sections
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.target.id === "projects" && entry.isIntersecting) {
-            console.log("🎯 Projects section in view");
             setProjectsInView(true);
           }
           if (entry.target.id === "skills" && entry.isIntersecting) {
-            console.log("🎯 Skills section in view");
             setSkillsInView(true);
           }
         });
       },
-      { threshold: 0.1, rootMargin: "200px" }
+      { threshold: 0.05, rootMargin: "250px" }
     );
 
     if (projectsRef.current) observer.observe(projectsRef.current);
@@ -492,389 +571,502 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
-  // Memoize project items for CircularGallery
-  const projectItems = useMemo(
-    () => {
-      const items = projects.map((p) => ({ image: p.image, text: p.name }));
-      console.log("🔄 Project items memoized:");
-      items.forEach((item, i) => {
-        console.log(`  ${i + 1}. text: "${item.text}", image: "${item.image}"`);
-      });
-      return items;
-    },
-    []
-  );
+  // Escape key closes modal
+  useEffect(() => {
+    if (!selected) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected]);
 
   const handleProjectSelect = useCallback((item) => {
-    console.log("🖱️ Project selected:", item);
     const found = projects.find((p) => p.name === (item.name || item.text));
-    console.log("📦 Found project data:", found);
-    setSelected(found);
+    if (found) setSelected(found);
   }, []);
 
   const closeModal = useCallback(() => setSelected(null), []);
 
-  return (
-    <div className="relative min-h-screen font-sans text-white w-full overflow-x-hidden" style={{ background: "linear-gradient(180deg, #2a2d3a 0%, #1e2130 15%, #191c2a 30%, #161926 50%, #111420 70%, #0c0e18 85%, #080a12 100%)" }}>
+  const copyEmail = useCallback(() => {
+    navigator.clipboard?.writeText("surveersinghguglani@gmail.com");
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
+  }, []);
 
-      {/* 🌌 Persistent 3D background scene */}
+  return (
+    <div
+      className="relative min-h-screen font-sans text-slate-100 w-full overflow-x-hidden bg-[#04060e]"
+      style={{
+        backgroundImage:
+          "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56,189,248,0.14), transparent), radial-gradient(ellipse 60% 40% at 85% 35%, rgba(129,140,248,0.09), transparent), radial-gradient(ellipse 60% 45% at 15% 75%, rgba(34,211,238,0.07), transparent)",
+      }}
+    >
+      {/* Subtle architectural cyber grid */}
+      <div className="fixed inset-0 futuristic-grid opacity-60 pointer-events-none z-0" />
+
+      {/* Persistent 3D background scene */}
       <SceneBackground />
 
-      {/* 🧭 Transparent Floating Header */}
-      <header className="fixed top-4 left-1/2 transform -translate-x-1/2 z-[9999] bg-[#4e5166]/40 backdrop-blur-md border-2 border-[#7c90a0]/50 px-8 py-3 rounded-full shadow-xl shadow-[#7c90a0]/20 flex items-center space-x-10">
-        {sections.map((id) => (
-          <button
-            key={id}
-            onClick={() => scrollToSection(id)}
-            className={`transition font-medium ${
-              activeSection === id
-                ? "text-[#7c90a0] scale-105"
-                : "text-gray-300 hover:text-[#b5aa9d]"
-            }`}
-          >
-            {id.charAt(0).toUpperCase() + id.slice(1)}
-          </button>
-        ))}
+      {/* Floating Magnetic Glass Dock Navigation */}
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-[150] max-w-[95vw]">
+        <nav className="flex items-center gap-1 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-full bg-[#070b18]/75 backdrop-blur-2xl border border-cyan-400/20 shadow-[0_12px_40px_rgba(2,6,23,0.85),0_0_25px_rgba(56,189,248,0.12)] overflow-x-auto no-scrollbar">
+          {sections.map((id) => {
+            const isActive = activeSection === id;
+            return (
+              <button
+                key={id}
+                onClick={() => scrollToSection(id)}
+                className={`relative px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap ${
+                  isActive ? "text-white" : "text-slate-400 hover:text-slate-100"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavPill"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500/30 to-indigo-500/30 border border-cyan-400/50 shadow-[0_0_18px_rgba(56,189,248,0.3)] -z-10"
+                  />
+                )}
+                {id.charAt(0).toUpperCase() + id.slice(1)}
+              </button>
+            );
+          })}
+        </nav>
       </header>
 
-      {/* 🌟 Hero Section */}
-      <section 
+      {/* Hero Section */}
+      <section
         id="home"
-        className="relative z-10 min-h-screen flex flex-col justify-center items-center text-center space-y-6 px-6 overflow-hidden">
-        <motion.div 
+        className="relative z-10 min-h-screen flex flex-col justify-center items-center text-center px-6 pt-20 pb-16 overflow-hidden"
+      >
+        {/* 3D Particle Wave */}
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 2, ease: "easeOut" }}
+          transition={{ duration: 1.6, ease: "easeOut" }}
           className="absolute inset-0 -z-10 origin-center"
+          style={{
+            maskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, black 55%, transparent 100%)",
+          }}
         >
-          <motion.div style={{ scale: judyScale, opacity: judyOpacity, width: "100%", height: "100%" }}>
+          <motion.div style={{ scale: waveScale, opacity: waveOpacity, width: "100%", height: "100%" }}>
             <WaveField />
           </motion.div>
         </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+        {/* Live Telemetry Badge */}
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="text-5xl md:text-6xl font-bold text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)] [text-shadow:_2px_2px_8px_rgb(0_0_0_/_80%),_0_0_25px_rgb(124_144_160_/_50%)]"
-          style={{ textShadow: '2px 2px 8px rgba(0,0,0,0.8), 0 0 25px rgba(124,144,160,0.5), 0 0 40px rgba(0,0,0,0.6)' }}
+          transition={{ duration: 0.7 }}
+          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#070b18]/80 backdrop-blur-xl border border-cyan-400/30 shadow-[0_0_25px_rgba(56,189,248,0.18)] mb-7"
         >
-          Hi, I'm Surveer Singh Guglani
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_#34d399]" />
+          <span className="font-mono text-[11px] sm:text-xs tracking-[0.12em] text-cyan-200">
+            NSUT Computer Science · SWE Intern @ NatWest
+          </span>
+        </motion.div>
+
+        {/* Hero Heading */}
+        <motion.h1
+          initial={{ opacity: 0, y: 26 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, ease: "easeOut" }}
+          className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight max-w-5xl leading-[1.08]"
+        >
+          <span className="text-white/95">Hi, I&apos;m </span>
+          <span className="cyber-text-gradient drop-shadow-[0_0_32px_rgba(56,189,248,0.35)]">
+            Surveer Singh Guglani
+          </span>
         </motion.h1>
 
+        {/* Role & Domain Subtitle */}
         <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 1 }}
-          className="text-lg md:text-xl text-white max-w-2xl leading-relaxed font-medium"
-          style={{ textShadow: '2px 2px 10px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.7)' }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.25, duration: 0.85 }}
+          className="mt-6 text-base sm:text-lg md:text-xl text-slate-300/95 max-w-2xl leading-relaxed font-normal bg-[#04060e]/45 backdrop-blur-sm px-5 py-2.5 rounded-2xl border border-white/[0.06]"
         >
-          Computer Science Student & Full-Stack Developer at NSUT, passionate about AI, agentic systems, and building scalable digital solutions.
+          Computer Science Engineer &amp; Full-Stack Architect at NSUT — engineering{" "}
+          <span className="text-cyan-300 font-medium">Agentic AI systems</span>,{" "}
+          <span className="text-indigo-300 font-medium">RAG pipelines</span>, and scalable web products.
         </motion.p>
 
+        {/* Hero Action Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45, duration: 0.8 }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-4"
+        >
+          <button
+            onClick={() => scrollToSection("projects")}
+            className="group relative inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-slate-950 font-semibold text-sm sm:text-base shadow-[0_0_30px_rgba(56,189,248,0.45)] hover:shadow-[0_0_45px_rgba(56,189,248,0.7)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+          >
+            <span>Explore Projects</span>
+            <ArrowRight size={17} className="group-hover:translate-x-1 transition-transform" />
+          </button>
+
+          <button
+            onClick={() => scrollToSection("contact")}
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#070b18]/80 backdrop-blur-xl border border-cyan-400/35 text-slate-100 hover:bg-cyan-400/15 hover:border-cyan-300/60 font-medium text-sm sm:text-base transition-all duration-300 cursor-pointer"
+          >
+            <Sparkles size={16} className="text-cyan-300" />
+            <span>Get in Touch</span>
+          </button>
+        </motion.div>
+
+        {/* Quick Social Pills */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.65, duration: 0.8 }}
+          className="mt-8 flex items-center gap-3"
+        >
+          {[
+            { href: "https://github.com/Surveerssg", icon: Github, label: "GitHub" },
+            { href: "https://www.linkedin.com/in/surveer-singh-guglani", icon: Linkedin, label: "LinkedIn" },
+            { href: "mailto:surveersinghguglani@gmail.com", icon: Mail, label: "Email" },
+          ].map(({ href, icon: Icon, label }) => (
+            <a
+              key={label}
+              href={href}
+              target={label === "Email" ? undefined : "_blank"}
+              rel={label === "Email" ? undefined : "noopener noreferrer"}
+              aria-label={label}
+              className="p-2.5 rounded-full bg-white/[0.04] border border-white/10 text-slate-300 hover:text-cyan-300 hover:border-cyan-400/40 hover:bg-cyan-400/10 transition-all duration-300 hover:-translate-y-0.5"
+            >
+              <Icon size={18} />
+            </a>
+          ))}
+        </motion.div>
+
+        {/* Scroll Indicator */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 1 }}
+          className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none"
         >
-          <Button 
-            onClick={() => {
-              const projectsSection = document.getElementById('projects');
-              if (projectsSection) {
-                projectsSection.scrollIntoView({ behavior: 'smooth' });
-              }
-            }}
-            className="bg-[#7c90a0] text-white hover:bg-[#4e5166] font-semibold px-8 py-3 rounded-full mt-6 shadow-[0_0_15px_#7c90a0] cursor-pointer"
-          >
-            View My Work
-          </Button>
+          <span className="font-mono text-[10px] tracking-[0.28em] text-slate-400 uppercase">
+            Scroll
+          </span>
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="w-[1px] h-7 bg-gradient-to-b from-cyan-400 to-transparent"
+          />
         </motion.div>
       </section>
 
-      {/* 👤 About Section */}
+      {/* About Section */}
       <section
         id="about"
-        className="relative z-10 py-24 px-6 md:px-20 flex justify-center items-center overflow-hidden"
+        className="relative z-10 scroll-mt-20 py-14 sm:py-16 px-4 sm:px-8 md:px-16 lg:px-20 flex flex-col justify-center items-center overflow-hidden"
       >
-        <div className="absolute inset-0 -z-10 opacity-30" style={{ maskImage: "linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)" }}>
-          <Silk
-            speed={5}
-            scale={1}
-            color="#7c90a0"
-            noiseIntensity={1.5}
-            rotation={0}
-          />
+        <div
+          className="absolute inset-0 -z-10 opacity-20"
+          style={{
+            maskImage: "linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)",
+            WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%)",
+          }}
+        >
+          <Silk speed={4.5} scale={1} color="#38bdf8" noiseIntensity={1.3} rotation={0} />
         </div>
-        <div className="flex flex-col md:flex-row items-center md:items-start justify-between w-full max-w-6xl gap-12">
-          <div className="flex-shrink-0 w-full md:w-1/2 flex justify-center md:justify-start">
+
+        <SectionHeading
+          title="About Me"
+          subtitle="Bridging research-grade AI systems and production full-stack engineering."
+        />
+
+        <div className="flex flex-col lg:flex-row items-center justify-between w-full max-w-6xl gap-10 lg:gap-12">
+          <div className="flex-shrink-0 w-full lg:w-[44%] flex justify-center">
             <ModernProfileCard />
           </div>
 
-          <div className="w-full md:w-1/2 text-center md:text-left space-y-4">
-            <h2 className="text-3xl font-bold text-white">About Me</h2>
-            <p className="text-gray-300 leading-relaxed">
-              Hi, I'm <span className="text-white font-semibold">Surveer Singh Guglani</span>,
-              a Computer Science student at Netaji Subhas University of Technology (CGPA: 8.38/10).
-              I'm currently a Software Engineering Intern at NatWest Group, where I engineer context-management
-              solutions for Amazon Kiro IDE and build automated testing frameworks.
-            </p>
-            <p className="text-gray-400 leading-relaxed">
-              I specialize in full-stack development, agentic AI systems, and RAG-based applications.
-              My work spans from building parametric crop-insurance platforms with LangGraph agents
-              to researching cross-domain evidence attribution in LLMs. I've solved 700+ DSA problems
-              and secured top positions in multiple hackathons including Vihaan X and Siemens Code Connect 2025.
-            </p>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="w-full lg:w-[56%] flex flex-col justify-center gap-6"
+          >
+            <div className="glass-panel rounded-3xl p-7 sm:p-9 space-y-5">
+              <p className="text-slate-200 text-base sm:text-lg leading-relaxed">
+                Hi, I&apos;m <span className="text-cyan-300 font-semibold">Surveer Singh Guglani</span>,
+                a Computer Science student at Netaji Subhas University of Technology (CGPA:{" "}
+                <span className="font-mono text-white">8.38/10</span>). I&apos;m a Software Engineering
+                Intern at <span className="text-white font-semibold">NatWest Group</span>, where I engineer
+                context-management solutions for Amazon Kiro IDE and build automated static analysis tooling.
+              </p>
+              <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+                I specialize in full-stack development, agentic AI systems, and RAG-based applications.
+                My work spans from building parametric crop-insurance platforms with LangGraph agents and
+                production healthcare/clinic platforms to researching cross-domain evidence attribution in LLMs.
+              </p>
+            </div>
+
+            {/* Highlight Matrix */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="glass-panel rounded-2xl p-4 hover:border-cyan-400/40 transition-colors">
+                <GraduationCap size={18} className="text-cyan-400 mb-2.5" />
+                <p className="text-xs font-mono uppercase tracking-wider text-slate-400">Education</p>
+                <p className="text-sm font-semibold text-white mt-1">B.Tech CS @ NSUT</p>
+                <p className="text-xs text-cyan-300/80 font-mono mt-0.5">8.38 / 10 CGPA</p>
+              </div>
+
+              <div className="glass-panel rounded-2xl p-4 hover:border-indigo-400/40 transition-colors">
+                <Code2 size={18} className="text-indigo-400 mb-2.5" />
+                <p className="text-xs font-mono uppercase tracking-wider text-slate-400">Algorithms</p>
+                <p className="text-sm font-semibold text-white mt-1">700+ DSA Solved</p>
+                <p className="text-xs text-indigo-300/80 font-mono mt-0.5">Systems &amp; CP</p>
+              </div>
+
+              <div className="glass-panel rounded-2xl p-4 hover:border-violet-400/40 transition-colors">
+                <Award size={18} className="text-violet-400 mb-2.5" />
+                <p className="text-xs font-mono uppercase tracking-wider text-slate-400">Hackathons</p>
+                <p className="text-sm font-semibold text-white mt-1">Vihaan X Runner-Up</p>
+                <p className="text-xs text-violet-300/80 font-mono mt-0.5">Siemens Top 5 / 450+</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section
+        id="experience"
+        className="relative z-10 scroll-mt-20 py-14 sm:py-16 px-4 sm:px-8 md:px-16 lg:px-20 flex flex-col items-center overflow-hidden"
+      >
+        <SectionHeading
+          title="Experience"
+          subtitle="Engineering agentic developer tools, enterprise IoT systems, and internal platforms."
+        />
+
+        <div className="relative w-full max-w-4xl">
+          {/* Glowing vertical timeline rail */}
+          <div className="hidden md:block absolute left-6 top-4 bottom-4 w-[1px] bg-gradient-to-b from-cyan-400/60 via-indigo-400/40 to-transparent" />
+
+          <div className="space-y-8">
+            {experiences.map((exp, idx) => (
+              <motion.div
+                key={exp.company}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                className="relative md:pl-16"
+              >
+                {/* Orbital timeline node */}
+                <div className="hidden md:flex absolute left-[17px] top-8 w-4 h-4 rounded-full bg-[#04060e] border-2 border-cyan-400 items-center justify-center shadow-[0_0_15px_#38bdf8]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-pulse" />
+                </div>
+
+                <div className="glass-panel rounded-3xl p-6 sm:p-8 hover:border-cyan-400/35 transition-all duration-300 group relative overflow-hidden">
+                  {/* Top subtle sheen */}
+                  <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-6">
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                        {exp.role}
+                      </h3>
+                      <p className="text-cyan-300 font-semibold mt-1">{exp.company}</p>
+                    </div>
+
+                    <div className="flex flex-col sm:items-end gap-1.5 shrink-0">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/25 font-mono text-xs text-cyan-200 w-fit">
+                        <Calendar size={12} /> {exp.period}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
+                        <MapPin size={12} className="text-indigo-400" /> {exp.location}
+                      </span>
+                    </div>
+                  </div>
+
+                  <ul className="space-y-3 text-slate-300 text-sm leading-relaxed">
+                    {exp.highlights.map((item, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span className="text-cyan-400 mt-0.5 shrink-0 font-mono text-xs">▸</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-2 mt-6 pt-5 border-t border-white/[0.06]">
+                    {exp.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 bg-white/[0.04] border border-cyan-400/20 text-cyan-100/85 font-mono rounded-full text-xs"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 💼 Experience Section */}
-      <section
-        id="experience"
-        className="relative z-10 py-24 px-6 md:px-20 flex flex-col items-center overflow-hidden"
-      >
-        <h2 className="text-3xl md:text-4xl font-bold text-[#7c90a0] mb-16 text-center drop-shadow-[0_0_10px_#7c90a0]">
-          Experience
-        </h2>
-
-        <div className="w-full max-w-4xl space-y-8">
-
-          {/* NatWest */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6 }}
-            className="relative rounded-2xl border border-[#7c90a0]/20 bg-white/[0.03] p-8 backdrop-blur-sm"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
-              <div>
-                <h3 className="text-xl font-semibold text-white">Software Engineer Intern</h3>
-                <p className="text-[#7c90a0] font-medium mt-0.5">NatWest Group</p>
-              </div>
-              <div className="text-right shrink-0">
-                <p className="text-gray-400 text-sm">May 2026 – Jul 2026 · 3 mos</p>
-                <p className="text-gray-500 text-sm">Gurugram, India · On-site</p>
-              </div>
-            </div>
-
-            <ul className="space-y-3 text-gray-300 text-sm leading-relaxed">
-              <li className="flex gap-2">
-                <span className="text-[#7c90a0] mt-0.5 shrink-0">▸</span>
-                <span>Built a context management framework for Amazon Kiro IDE, packaged as a Kiro Power, using a keyword + RAG hybrid approach (40:60) for selective steering file loading — reducing AI drift and irrelevant context in long coding sessions.</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-[#7c90a0] mt-0.5 shrink-0">▸</span>
-                <span>Implemented a hook-based subagent delegation system with context routing, ensuring isolated subagents receive only task-relevant context and inject only summaries back into the main context — cutting token bloat across multi-domain tasks.</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-[#7c90a0] mt-0.5 shrink-0">▸</span>
-                <span>Developed a RAG-based persistent memory layer using MiniLM and LanceDB, enabling relevant context injection across sessions and replicating the <code className="text-[#b5aa9d] bg-white/5 px-1 rounded">/clear</code> functionality natively absent in Kiro.</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-[#7c90a0] mt-0.5 shrink-0">▸</span>
-                <span>Built a JS/TS static code analysis CLI tool with 25 automated checks across security, testing, documentation, and architecture using spec-driven development in an Agile environment.</span>
-              </li>
-            </ul>
-
-            <div className="flex flex-wrap gap-2 mt-6">
-              {["Python", "TypeScript", "RAG", "LanceDB", "MiniLM", "LLMs", "AI Agents", "Prompt Engineering", "Jira", "Confluence"].map((tag) => (
-                <span key={tag} className="px-3 py-1 bg-[#4e5166]/30 border border-[#7c90a0]/30 text-[#b5aa9d] rounded-full text-xs">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Honda */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="relative rounded-2xl border border-[#7c90a0]/20 bg-white/[0.03] p-8 backdrop-blur-sm"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
-              <div>
-                <h3 className="text-xl font-semibold text-white">IT Intern</h3>
-                <p className="text-[#7c90a0] font-medium mt-0.5">Honda Motorcycle & Scooter India Pvt. Ltd.</p>
-              </div>
-              <div className="text-right shrink-0">
-                <p className="text-gray-400 text-sm">Jun 2025 – Jul 2025 · 2 mos</p>
-                <p className="text-gray-500 text-sm">Manesar, India · On-site</p>
-              </div>
-            </div>
-
-            <ul className="space-y-3 text-gray-300 text-sm leading-relaxed">
-              <li className="flex gap-2">
-                <span className="text-[#7c90a0] mt-0.5 shrink-0">▸</span>
-                <span>Documented the end-to-end setup of an IoT-based KPI monitoring system, covering server provisioning, PLC network integration, ICONICS dashboard deployment, and validation testing.</span>
-              </li>
-              <li className="flex gap-2">
-                <span className="text-[#7c90a0] mt-0.5 shrink-0">▸</span>
-                <span>Co-developed an internal Inventory Management Dashboard for real-time device tracking, firmware update alerts, and PO-based aging insights with dynamic filters and department-level analytics.</span>
-              </li>
-            </ul>
-
-            <div className="flex flex-wrap gap-2 mt-6">
-              {["Streamlit", "Python", "Pandas", "NumPy", "IoT", "ICONICS"].map((tag) => (
-                <span key={tag} className="px-3 py-1 bg-[#4e5166]/30 border border-[#7c90a0]/30 text-[#b5aa9d] rounded-full text-xs">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-
-        </div>
-      </section>
-
-      {/* 💻 Projects Section */}
+      {/* Projects Section */}
       <section
         ref={projectsRef}
         id="projects"
-        className="relative z-10 py-24 flex flex-col items-center justify-center overflow-x-hidden min-h-screen"
+        className="relative z-10 scroll-mt-20 py-14 sm:py-16 flex flex-col items-center justify-center overflow-x-hidden"
       >
-        <h2 className="text-3xl md:text-4xl font-bold text-[#7c90a0] mb-12 text-center drop-shadow-[0_0_10px_#7c90a0]">
-          Featured Projects
-        </h2>
+        <SectionHeading
+          title="Featured Projects"
+          subtitle="Agentic AI systems, RAG research, and full-stack applications shipped to production."
+        />
 
-        <div className="relative w-full flex justify-center items-center px-6 md:px-20 py-4">
-          <div className="relative w-full max-w-[1200px] flex justify-center items-center">
+        <div className="relative w-full flex justify-center items-center px-3 sm:px-6 md:px-12 py-2">
+          <div className="relative w-full max-w-[1220px] flex justify-center items-center min-h-[420px]">
             {(() => {
               if (!projectsInView) {
-                return <div className="text-gray-400">Scroll to load projects...</div>;
+                return (
+                  <div className="font-mono text-xs tracking-widest text-cyan-300/70 uppercase">
+                    Initializing project showcase...
+                  </div>
+                );
               }
-              
+
               if (!imagesLoaded) {
                 return (
                   <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    className="absolute inset-0 bg-black/40 flex items-center justify-center"
+                    className="flex flex-col items-center gap-3"
                   >
-                    <div className="h-12 w-12 border-b-2 border-[#7c90a0] rounded-full animate-spin" />
+                    <div className="h-10 w-10 border-2 border-cyan-400/20 border-t-cyan-400 rounded-full animate-spin" />
+                    <span className="font-mono text-xs text-slate-400 tracking-wider">
+                      LOADING VISUALS...
+                    </span>
                   </motion.div>
                 );
               }
-              
+
               return (
                 <motion.div
                   key={galleryKey}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 1 }}
-                  className="w-full h-full flex justify-center items-center"
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7 }}
+                  className="w-full flex justify-center items-center"
                 >
-                  <LightweightGallery 
-                    items={projects}
-                    onItemClick={handleProjectSelect}
-                  />
+                  <LightweightGallery items={projects} onItemClick={handleProjectSelect} />
                 </motion.div>
               );
             })()}
           </div>
         </div>
 
-        {/* 🪟 Modal */}
+        {/* Futuristic Project Quick-View Modal */}
         {selected && (
           <motion.div
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm flex justify-center items-center z-50 transition-all duration-300 p-4"
+            className="fixed inset-0 bg-black/80 backdrop-blur-md flex justify-center items-center z-[200] p-4"
             onClick={closeModal}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
           >
             <motion.div
-              className="bg-black/60 border border-[#4e5166]/40 rounded-2xl shadow-lg p-8 max-w-5xl w-[90%] flex flex-col md:flex-row gap-8 relative"
+              className="glass-panel rounded-3xl p-6 sm:p-8 max-w-4xl w-full flex flex-col md:flex-row gap-7 relative overflow-hidden"
               onClick={(e) => e.stopPropagation()}
-              initial={{ scale: 0.8, opacity: 0, y: 50 }}
+              initial={{ scale: 0.92, opacity: 0, y: 24 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.8, opacity: 0, y: 50 }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
+              exit={{ scale: 0.92, opacity: 0, y: 24 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
             >
-              <motion.img
+              <img
                 src={selected.image}
                 alt={selected.name}
-                className="w-full md:w-1/2 rounded-lg object-cover"
+                className="w-full md:w-1/2 aspect-video md:aspect-auto rounded-2xl object-cover border border-cyan-400/25"
                 loading="lazy"
-                initial={{ opacity: 0, x: -30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
               />
-              <motion.div 
-                className="flex-1 text-gray-200 space-y-4"
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-              >
-                <h3 className="text-2xl font-semibold text-[#7c90a0]">
-                  {selected.name}
-                </h3>
-                <p className="text-gray-300">{selected.description}</p>
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {selected.tech.map((t, i) => (
-                    <motion.span
+              <div className="flex-1 text-slate-200 space-y-4 flex flex-col justify-center">
+                <div>
+                  <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-cyan-300">
+                    {selected.type}
+                  </span>
+                  <h3 className="text-2xl font-bold text-white mt-1">{selected.name}</h3>
+                </div>
+                <p className="text-slate-300 text-sm leading-relaxed">{selected.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {selected.tech.map((t) => (
+                    <span
                       key={t}
-                      className="px-3 py-1 bg-[#4e5166]/30 border border-[#7c90a0]/40 text-[#b5aa9d] rounded-full text-sm"
-                      initial={{ opacity: 0, scale: 0 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.3, delay: 0.4 + i * 0.05 }}
+                      className="px-3 py-1 bg-white/[0.04] border border-cyan-400/25 text-cyan-100 font-mono rounded-full text-xs"
                     >
                       {t}
-                    </motion.span>
+                    </span>
                   ))}
                 </div>
-                <motion.div
-                  className="flex flex-wrap gap-4 mt-6"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.5, delay: 0.5 }}
-                >
-                  <a
-                    href={selected.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#4e5166]/40 border border-[#7c90a0]/50 text-[#7c90a0] rounded-full hover:bg-[#4e5166]/70 hover:text-[#b5aa9d] transition text-sm font-medium"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
-                    GitHub
-                  </a>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  {selected.github && (
+                    <a
+                      href={selected.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/[0.05] border border-white/15 text-slate-200 rounded-full hover:bg-white/10 hover:text-white transition text-sm font-medium"
+                    >
+                      <Github size={15} /> GitHub
+                    </a>
+                  )}
                   {selected.demo && (
                     <a
                       href={selected.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-[#7c90a0]/20 border border-[#7c90a0]/60 text-[#7c90a0] rounded-full hover:bg-[#7c90a0]/40 hover:text-white transition text-sm font-medium"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-cyan-500/25 to-indigo-500/25 border border-cyan-400/50 text-white rounded-full hover:from-cyan-500/45 hover:to-indigo-500/45 transition text-sm font-medium"
                     >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                      Live Demo
+                      <ExternalLink size={15} className="text-cyan-300" /> {selected.demoLabel || "Live Demo"}
                     </a>
                   )}
-                </motion.div>
-              </motion.div>
+                </div>
+              </div>
               <button
-                className="absolute top-4 right-4 text-gray-400 hover:text-[#7c90a0] text-2xl"
+                aria-label="Close modal"
+                className="absolute top-4 right-4 p-2 rounded-full bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
                 onClick={closeModal}
               >
-                ✕
+                <X size={18} />
               </button>
             </motion.div>
           </motion.div>
         )}
       </section>
 
-      {/* ⚙️ Skills Section */}
+      {/* Skills Section */}
       <section
         ref={skillsRef}
         id="skills"
-        className="relative z-10 py-24 flex flex-col items-center justify-center overflow-hidden min-h-screen"
+        className="relative z-10 scroll-mt-20 py-14 sm:py-16 flex flex-col items-center justify-center overflow-hidden"
       >
-        <h2 className="relative text-3xl md:text-4xl font-bold text-[#7c90a0] text-center drop-shadow-[0_0_10px_#7c90a0] mb-16 z-10">
-          Skills & Tools
-        </h2>
+        <SectionHeading
+          title="Skills & Tools"
+          subtitle="Drag the orbital sphere to explore languages, frameworks, databases, and AI tooling."
+        />
 
-        <div className="relative w-full h-[70vh] sm:h-[80vh] md:h-[100vh] flex justify-center items-center px-4 md:px-10 z-0">
+        {/* Ambient orbital glow behind DomeGallery */}
+        <div
+          className="relative w-full h-[460px] sm:h-[540px] md:h-[600px] flex justify-center items-center px-4 md:px-10 z-0"
+          style={{
+            maskImage: "radial-gradient(ellipse 80% 78% at 50% 50%, black 55%, transparent 100%)",
+            WebkitMaskImage: "radial-gradient(ellipse 80% 78% at 50% 50%, black 55%, transparent 100%)",
+          }}
+        >
+          <div
+            className="absolute w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] rounded-full blur-[120px] opacity-25 pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(56,189,248,0.5) 0%, rgba(129,140,248,0.3) 50%, transparent 75%)",
+            }}
+          />
           {skillsInView ? (
             <DomeGallery
               images={shuffledImages}
@@ -882,70 +1074,129 @@ export default function HomePage() {
               padFactor={0.2}
               grayscale={false}
               imageBorderRadius="30px"
-              overlayBlurColor="#000000"
+              overlayBlurColor="transparent"
             />
           ) : (
-            <div className="text-gray-400">Loading skills...</div>
+            <div className="font-mono text-xs tracking-widest text-cyan-300/70 uppercase">
+              Loading orbital matrix...
+            </div>
           )}
         </div>
       </section>
 
-      {/* 📬 Contact Section */}
-      <section 
-        id="contact"
-        className="relative z-10 py-24 px-6 md:px-20 text-center"
-      >
-        <h2 className="text-3xl md:text-4xl font-bold text-[#7c90a0] mb-8 drop-shadow-[0_0_10px_#7c90a0]">
-          Get in Touch
-        </h2>
-        <p className="text-gray-300 mb-10 max-w-xl mx-auto text-lg">
-          Let's collaborate or just have a friendly chat! I'm always open to new opportunities and ideas.
-        </p>
-        <div className="flex justify-center space-x-10 text-[#7c90a0]">
-          <a 
-            href="mailto:surveersinghguglani@gmail.com" 
-            className="hover:text-[#b5aa9d] transition hover:scale-110"
-          >
-            <Mail size={30} />
-          </a>
-          <a 
-            href="https://github.com/Surveerssg" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="hover:text-[#b5aa9d] transition hover:scale-110"
-          >
-            <Github size={30} />
-          </a>
-          <a 
-            href="https://www.linkedin.com/in/surveer-singh-guglani" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="hover:text-[#b5aa9d] transition hover:scale-110"
-          >
-            <Linkedin size={30} />
-          </a>
-        </div>
+      {/* Contact Section */}
+      <section id="contact" className="relative z-10 scroll-mt-20 py-14 sm:py-16 pb-20 px-4 sm:px-8 md:px-16">
+        <SectionHeading
+          title="Get in Touch"
+          subtitle="Open to impactful engineering roles, AI research collaborations, and ambitious builds."
+        />
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.65 }}
+          className="max-w-4xl mx-auto glass-panel rounded-3xl p-6 sm:p-10 relative overflow-hidden"
+        >
+          <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-cyan-500/15 blur-[90px] pointer-events-none" />
+          <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-indigo-500/15 blur-[90px] pointer-events-none" />
+
+          <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Email Card */}
+            <div className="rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-400/40 p-5 flex flex-col justify-between gap-4 transition-all duration-300">
+              <div className="flex items-center justify-between">
+                <div className="p-2.5 rounded-xl bg-cyan-400/15 text-cyan-300">
+                  <Mail size={20} />
+                </div>
+                <button
+                  onClick={copyEmail}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 hover:bg-cyan-400/20 text-[11px] font-mono text-slate-300 hover:text-cyan-200 transition cursor-pointer"
+                >
+                  {copiedEmail ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                  {copiedEmail ? "COPIED" : "COPY"}
+                </button>
+              </div>
+              <div>
+                <p className="font-mono text-xs text-slate-400 uppercase tracking-wider">Email</p>
+                <a
+                  href="mailto:surveersinghguglani@gmail.com"
+                  className="text-sm font-semibold text-white hover:text-cyan-300 transition break-all mt-1 block"
+                >
+                  surveersinghguglani@gmail.com
+                </a>
+              </div>
+            </div>
+
+            {/* GitHub Card */}
+            <a
+              href="https://github.com/Surveerssg"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-400/40 p-5 flex flex-col justify-between gap-4 transition-all duration-300 group"
+            >
+              <div className="flex items-center justify-between">
+                <div className="p-2.5 rounded-xl bg-white/10 text-white group-hover:text-cyan-300 transition-colors">
+                  <Github size={20} />
+                </div>
+                <ExternalLink size={15} className="text-slate-500 group-hover:text-cyan-300 transition-colors" />
+              </div>
+              <div>
+                <p className="font-mono text-xs text-slate-400 uppercase tracking-wider">GitHub</p>
+                <p className="text-sm font-semibold text-white group-hover:text-cyan-300 transition mt-1">
+                  @Surveerssg
+                </p>
+              </div>
+            </a>
+
+            {/* LinkedIn Card */}
+            <a
+              href="https://www.linkedin.com/in/surveer-singh-guglani"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl bg-white/[0.03] border border-white/10 hover:border-indigo-400/40 p-5 flex flex-col justify-between gap-4 transition-all duration-300 group"
+            >
+              <div className="flex items-center justify-between">
+                <div className="p-2.5 rounded-xl bg-indigo-400/15 text-indigo-300">
+                  <Linkedin size={20} />
+                </div>
+                <ExternalLink size={15} className="text-slate-500 group-hover:text-indigo-300 transition-colors" />
+              </div>
+              <div>
+                <p className="font-mono text-xs text-slate-400 uppercase tracking-wider">LinkedIn</p>
+                <p className="text-sm font-semibold text-white group-hover:text-indigo-300 transition mt-1">
+                  surveer-singh-guglani
+                </p>
+              </div>
+            </a>
+          </div>
+        </motion.div>
       </section>
 
-      {/* 🦋 Footer */}
-      <footer className="relative z-10 py-6 text-center border-t border-[#7c90a0]/20 text-gray-400 text-sm md:text-base">
-        © {new Date().getFullYear()} Surveer Singh Guglani — Built with 💙 using React & Tailwind.
+      {/* Footer */}
+      <footer className="relative z-10 py-8 px-6 text-center border-t border-cyan-400/15 bg-[#04060e]/80 backdrop-blur-md">
+        <p className="font-mono text-xs sm:text-sm text-slate-400 tracking-wide">
+          © {new Date().getFullYear()} <span className="text-cyan-300">Surveer Singh Guglani</span> · Crafted with React, Three.js &amp; Tailwind
+        </p>
       </footer>
-      
-      {/* 🌀 Floating Circular Text */}
-      <div className="fixed bottom-6 right-6 z-[9999] w-[120px] h-[120px] opacity-80 hover:opacity-100 transition-all duration-300">
+
+      {/* Floating Circular Text (desktop & tablet) */}
+      <div className="hidden sm:block fixed bottom-6 right-6 z-[120] w-[112px] h-[112px] opacity-75 hover:opacity-100 transition-all duration-300">
         <CircularText
           text="SURVEER • SINGH • GUGLANI • "
           spinDuration={20}
-          className="w-full h-full text-[3px]"
+          className="w-full h-full text-cyan-200/80"
           onHover="goBonkers"
         />
       </div>
 
       <style>
         {`
-          html, body {
-            overflow-x: hidden;
+          .no-scrollbar::-webkit-scrollbar {
+            display: none;
+          }
+          .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
           }
           canvas {
             display: block;
@@ -953,27 +1204,6 @@ export default function HomePage() {
             height: 100% !important;
             object-fit: cover;
             margin: 0 auto;
-          }
-
-          @media (max-width: 1024px) {
-            h1 { font-size: 3rem; }
-            h2 { font-size: 2rem; }
-          }
-
-          @media (max-width: 768px) {
-            section { padding: 4rem 1rem; }
-            h1, h2 { font-size: 1.8rem !important; }
-            p { font-size: 1rem !important; }
-            button { padding: 0.6rem 1.4rem !important; font-size: 0.9rem !important; }
-          }
-
-          @media (max-width: 480px) {
-            h1, h2 { font-size: 1.5rem !important; }
-            section { padding: 3rem 0.5rem; }
-            .text-lg { font-size: 0.9rem !important; }
-            .text-xl { font-size: 1rem !important; }
-            #projects .h-[600px] { height: 400px !important; }
-            #skills div[style] { height: 70vh !important; }
           }
         `}
       </style>

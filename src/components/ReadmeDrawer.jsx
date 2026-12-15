@@ -5,7 +5,9 @@ import { X, BookOpen, ExternalLink, Github } from "lucide-react";
 export default function ReadmeDrawer({ project, onClose }) {
   // Close on Escape
   useEffect(() => {
-    const handler = (e) => { if (e.key === "Escape") onClose(); };
+    const handler = (e) => {
+      if (e.key === "Escape") onClose();
+    };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, [onClose]);
@@ -17,7 +19,7 @@ export default function ReadmeDrawer({ project, onClose }) {
       {/* Backdrop */}
       <motion.div
         key="backdrop"
-        className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm"
+        className="fixed inset-0 z-[200] bg-black/70 backdrop-blur-md"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -27,8 +29,8 @@ export default function ReadmeDrawer({ project, onClose }) {
       {/* Drawer panel */}
       <motion.aside
         key="panel"
-        className="fixed right-0 top-0 h-full z-[201] w-full max-w-xl flex flex-col border-l border-[#7c90a0]/20"
-        style={{ background: "linear-gradient(160deg, #1c1f2e 0%, #111420 100%)" }}
+        className="fixed right-0 top-0 h-full z-[201] w-full max-w-xl flex flex-col border-l border-cyan-400/25 shadow-[-20px_0_60px_rgba(2,6,23,0.9)]"
+        style={{ background: "linear-gradient(165deg, rgba(11,16,32,0.98) 0%, rgba(4,6,14,0.99) 100%)" }}
         initial={{ x: "100%" }}
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
@@ -36,11 +38,11 @@ export default function ReadmeDrawer({ project, onClose }) {
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between px-6 py-5 border-b border-[#7c90a0]/15 shrink-0">
-          <div className="flex flex-col gap-1">
+        <div className="flex items-start justify-between px-6 py-5 border-b border-cyan-400/15 shrink-0 bg-white/[0.02]">
+          <div className="flex flex-col gap-1.5">
             <div className="flex items-center gap-2">
-              <BookOpen size={15} className="text-[#7c90a0]" />
-              <span className="text-xs text-[#7c90a0] font-medium tracking-widest uppercase">
+              <BookOpen size={14} className="text-cyan-400" />
+              <span className="font-mono text-[11px] text-cyan-300/90 font-medium tracking-[0.2em] uppercase">
                 {project.type}
               </span>
             </div>
@@ -48,7 +50,8 @@ export default function ReadmeDrawer({ project, onClose }) {
           </div>
           <button
             onClick={onClose}
-            className="p-2 mt-1 rounded-full text-gray-500 hover:text-white hover:bg-white/8 transition shrink-0"
+            aria-label="Close drawer"
+            className="p-2 mt-1 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition shrink-0 cursor-pointer"
           >
             <X size={16} />
           </button>
@@ -57,7 +60,7 @@ export default function ReadmeDrawer({ project, onClose }) {
         {/* Body */}
         <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           {/* Short description */}
-          <p className="text-gray-300 text-sm leading-relaxed border-l-2 border-[#7c90a0]/40 pl-4">
+          <p className="text-slate-300 text-sm leading-relaxed border-l-2 border-cyan-400/50 pl-4">
             {project.description}
           </p>
 
@@ -66,7 +69,7 @@ export default function ReadmeDrawer({ project, onClose }) {
             {project.tech.map((t) => (
               <span
                 key={t}
-                className="px-2.5 py-1 bg-[#4e5166]/30 border border-[#7c90a0]/25 text-[#b5aa9d] rounded-full text-xs"
+                className="px-2.5 py-1 bg-white/[0.04] border border-cyan-400/25 text-cyan-100/90 font-mono rounded-full text-xs"
               >
                 {t}
               </span>
@@ -79,15 +82,16 @@ export default function ReadmeDrawer({ project, onClose }) {
               key={si}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: si * 0.07, duration: 0.35 }}
+              transition={{ delay: si * 0.06, duration: 0.35 }}
+              className="rounded-2xl bg-white/[0.02] border border-white/[0.06] p-4"
             >
-              <h3 className="text-sm font-semibold text-[#7c90a0] uppercase tracking-wider mb-3">
+              <h3 className="font-mono text-xs font-semibold text-cyan-300 uppercase tracking-[0.18em] mb-3">
                 {section.heading}
               </h3>
               <ul className="space-y-2.5">
                 {section.points.map((point, pi) => (
-                  <li key={pi} className="flex gap-3 text-sm text-gray-300 leading-relaxed">
-                    <span className="text-[#7c90a0] shrink-0 mt-0.5 text-xs">▸</span>
+                  <li key={pi} className="flex gap-3 text-sm text-slate-300 leading-relaxed">
+                    <span className="text-cyan-400 shrink-0 mt-0.5 text-xs">▸</span>
                     <span>{point}</span>
                   </li>
                 ))}
@@ -97,15 +101,15 @@ export default function ReadmeDrawer({ project, onClose }) {
         </div>
 
         {/* Footer links */}
-        <div className="shrink-0 px-6 py-4 border-t border-[#7c90a0]/15 flex gap-3">
+        <div className="shrink-0 px-6 py-4 border-t border-cyan-400/15 bg-white/[0.02] flex gap-3">
           {project.demo && (
             <a
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-[#7c90a0]/20 border border-[#7c90a0]/40 text-[#7c90a0] rounded-xl hover:bg-[#7c90a0]/35 hover:text-white transition text-sm font-medium"
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-gradient-to-r from-cyan-500/25 to-indigo-500/25 border border-cyan-400/50 text-white rounded-xl hover:from-cyan-500/45 hover:to-indigo-500/45 transition text-sm font-medium shadow-[0_0_20px_rgba(56,189,248,0.18)]"
             >
-              <ExternalLink size={14} /> Live Demo
+              <ExternalLink size={14} className="text-cyan-300" /> {project.demoLabel || "Live Demo"}
             </a>
           )}
           {project.github && (
@@ -113,7 +117,7 @@ export default function ReadmeDrawer({ project, onClose }) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-white/5 border border-white/10 text-gray-300 rounded-xl hover:bg-white/10 hover:text-white transition text-sm font-medium"
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 bg-white/5 border border-white/15 text-slate-200 rounded-xl hover:bg-white/10 hover:text-white transition text-sm font-medium"
             >
               <Github size={14} /> View Code
             </a>

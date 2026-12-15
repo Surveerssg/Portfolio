@@ -6,6 +6,7 @@ const ParticleField = () => {
   const meshRef = useRef();
   const count = 8000;
   const dummy = useMemo(() => new THREE.Object3D(), []);
+  const color = useMemo(() => new THREE.Color(), []);
   
   const positions = useMemo(() => {
     const pos = [];
@@ -27,7 +28,6 @@ const ParticleField = () => {
   useFrame((state) => {
     if (!meshRef.current) return;
     const time = state.clock.getElapsedTime();
-    const color = new THREE.Color();
 
     for (let i = 0; i < count; i++) {
       const basePos = positions[i];
@@ -52,10 +52,10 @@ const ParticleField = () => {
       const dist = Math.sqrt(x * x + y * y + z * z);
       const normalizedDist = (dist % 30) / 30;
       
-      // Color gradient: steel blue to warm gray from your palette
-      const hue = 0.55 + normalizedDist * 0.1; // Blue to teal range
-      const sat = 0.3 + Math.sin(time + i * 0.01) * 0.2;
-      const light = 0.4 + Math.sin(time * 2 + normalizedDist * 10) * 0.3;
+      // Color gradient: electric cyan to luminous indigo/violet
+      const hue = 0.52 + normalizedDist * 0.2;
+      const sat = 0.65 + Math.sin(time + i * 0.01) * 0.2;
+      const light = 0.45 + Math.sin(time * 2 + normalizedDist * 10) * 0.28;
       
       color.setHSL(hue, sat, light);
       

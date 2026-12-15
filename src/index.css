@@ -1,5 +1,35 @@
 @import "tailwindcss";
 @import "@fontsource/poppins/600.css";
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", "Poppins", system-ui, sans-serif;
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #04060e;
+    color: #e2e8f0;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #04060e;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
 @keyframes gradient-move {
   0% {
     background-position: 0% 50%;
@@ -12,7 +42,65 @@
   }
 }
 
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes scanline-sweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(1000%);
+  }
+}
+
 .animate-gradient-move {
-  background-size: 400% 400%;
-  animation: gradient-move 15s ease infinite;
+  background-size: 300% 300%;
+  animation: gradient-move 10s ease infinite;
+}
+
+.futuristic-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.72), rgba(7, 11, 24, 0.84));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  box-shadow:
+    0 20px 60px -15px rgba(2, 6, 23, 0.85),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+.cyber-text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 42%, #38bdf8 72%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #04060e;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.35), rgba(129, 140, 248, 0.35));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.65), rgba(129, 140, 248, 0.65));
 }
